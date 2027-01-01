@@ -28,7 +28,10 @@ esac
 
 export ICON="$PWD/AppDir/bin/browser/chrome/icons/default/default128.png"
 
-export DESKTOP=https://gitlab.archlinux.org/archlinux/packaging/packages/firefox/-/raw/main/firefox.desktop
+DESKTOP_ID=$(printf '%s' "$APPNAME" | tr '[:upper:]_' '[:lower:]-')
+DESKTOP_URL=https://gitlab.archlinux.org/archlinux/packaging/packages/firefox/-/raw/main/firefox.desktop
+export DESKTOP="${TMPDIR:-/tmp}/${DESKTOP_ID}.desktop"
+curl -fsSL "$DESKTOP_URL" -o "$DESKTOP"
 export DEPLOY_OPENGL=1
 export DEPLOY_VULKAN=1
 export URUNTIME_PRELOAD=1
