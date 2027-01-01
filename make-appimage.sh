@@ -10,25 +10,23 @@ export ADD_HOOKS="self-updater.hook"
 case "${FIREFOX_CHANNEL:-stable}" in
 	beta)
 		export APPNAME=Firefox_Beta
-		export ICON=https://raw.githubusercontent.com/mozilla/gecko-dev/master/browser/branding/official/default128.png
 		export UPINFO="gh-releases-zsync|${GITHUB_REPOSITORY%/*}|${GITHUB_REPOSITORY#*/}|latest|Firefox_Beta-*$ARCH.AppImage.zsync"
 		;;
 	devedition)
 		export APPNAME=Firefox_Developer_Edition
-		export ICON=https://raw.githubusercontent.com/mozilla/gecko-dev/master/browser/branding/aurora/default128.png
 		export UPINFO="gh-releases-zsync|${GITHUB_REPOSITORY%/*}|${GITHUB_REPOSITORY#*/}|latest|Firefox_Developer_Edition-*$ARCH.AppImage.zsync"
 		;;
 	esr)
 		export APPNAME=Firefox_ESR
-		export ICON=https://raw.githubusercontent.com/mozilla/gecko-dev/master/browser/branding/official/default128.png
 		export UPINFO="gh-releases-zsync|${GITHUB_REPOSITORY%/*}|${GITHUB_REPOSITORY#*/}|latest|Firefox_ESR-*$ARCH.AppImage.zsync"
 		;;
 	*)
 		export APPNAME=Firefox
-		export ICON=https://raw.githubusercontent.com/mozilla/gecko-dev/master/browser/branding/official/default128.png
 		export UPINFO="gh-releases-zsync|${GITHUB_REPOSITORY%/*}|${GITHUB_REPOSITORY#*/}|latest|Firefox-*$ARCH.AppImage.zsync"
 		;;
 esac
+
+export ICON="$PWD/AppDir/bin/browser/chrome/icons/default/default128.png"
 
 export DESKTOP=https://gitlab.archlinux.org/archlinux/packaging/packages/firefox/-/raw/main/firefox.desktop
 export DEPLOY_OPENGL=1
